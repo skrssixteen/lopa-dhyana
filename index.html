@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Lopa Dhyana practice</title>
+<meta name="description" content="A proposed new meditation technique, Lopa Dhyana, in which parts of a familiar pattern are left out one by one and the empty place becomes the object of attention. Has a sound practice player, a timing check, instructions for sound, touch and movement, an eight-week plan, a comparison with older practices, and a study design. Yellow and dark red page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Rozha+One&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0a10);--ink:light-dark(#210a10,#fbeee4);--soft:light-dark(#6a4a50,#cfb0ac);--line:light-dark(#e3d3d3,#4b2730);--red:light-dark(#a80f2c,#ff8f8f);--wash:light-dark(#fdf1c9,#2f141c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,68px);padding-inline:max(5vw,16px)}
+.in{max-width:1120px;margin:auto}
+h1,h2{font-family:"Rozha One","Noto Serif",serif;font-weight:400;line-height:1.08;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:19px;line-height:1.3;margin:1.5em 0 .3em}
+p,ul,ol{margin:0 0 1em;max-width:68ch}li{margin-bottom:.4em}a{color:var(--red)}
+.hero{background:#f5b90a;color:#210a10}.hero a{color:#7d0a20}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,56px)}
+.red{background:#7d0a20;color:#fff}.red a{color:#ffd75e}
+.wash{background:var(--wash)}
+.note{font-size:15px;color:var(--soft)}.hero .note{color:#4a2508}
+#grid{display:grid;gap:5px}
+#grid div{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+#grid span{height:clamp(40px,6.4vw,72px);display:grid;place-items:center;border-radius:6px;background:#210a10;color:#fff;font-weight:600}
+#grid span.o{background:none;border:2px dashed #7a4d00;color:transparent}
+#grid div.off{opacity:.42}
+#grid span.now{outline:4px solid #a80f2c;outline-offset:1px}
+button,select{font:600 16px Mukta,system-ui,sans-serif;min-height:44px;border-radius:8px;border:2px solid #210a10;padding:6px 16px;background:#fff;color:#210a10}
+button{cursor:pointer}button.main{background:#a80f2c;border-color:#a80f2c;color:#fff}
+:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}label{font-size:15px;font-weight:600;display:grid;gap:2px}
+label.c{display:flex;gap:8px;align-items:center;min-height:44px}input{width:20px;height:20px}
+#say{font-size:18px;font-weight:600;min-height:3.2em;margin:0}
+table{border-collapse:collapse;width:100%;font-size:16px}td,th{border-top:1px solid var(--line);padding:10px 12px 10px 0;text-align:start;vertical-align:top}th{font-weight:700}
+.sa{font-size:21px;line-height:1.5;margin-bottom:.3em}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px}
+.three b{font-size:21px;display:block}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td::before{content:attr(data-l) ": ";font-weight:700}.stack td:first-child::before{content:""}.stack td:first-child{font-weight:700}}
+</style></head><body>
+
+<section class="band hero"><div class="in two">
+<div><h1>Lopa Dhyāna: meditation on the missing place</h1>
+<p>Learn a six-beat pattern until you expect every beat. Then leave beats out, one at a time. Do not close up the gap and do not fill it. <b>Rest your attention on the empty place where the sound was due.</b></p>
+<p>This is a proposed new practice. I found no source that has all its parts together, though some parts are old, and they are credited below. Nobody has yet practised or tested it, so no benefit is claimed.</p>
+<p class="note">Draft 1, 30 December 2026. By Shubham Kumar Singh; researched and written with Claude.</p></div>
+<div><div id="grid" aria-label="The seven stages of the pattern. Dashed boxes are beats left silent."></div></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Practise with the player</h2>
+<div class="two"><div>
+<div class="row"><label>Go as far as<select id="far"><option value="0">Full pattern only</option><option value="1" selected>1 beat missing</option><option value="2">2 beats missing</option><option value="3">3 beats missing</option><option value="4">4 beats missing</option><option value="5">5 beats missing</option><option value="6">All silent, then sit</option></select></label>
+<label>One beat<select id="beat"><option value=".8">0.8 seconds</option><option value="1" selected>1 second</option><option value="1.2">1.2 seconds</option></select></label></div>
+<label class="c"><input type="checkbox" id="sur">Unannounced gaps (listen only; a random beat goes missing)</label>
+<div class="row"><button class="main" id="go">Start practice</button><button id="chk">Timing check</button><button id="tap" hidden>Dha is due now</button></div>
+<p id="say" role="status">Press Start. Sound the notes softly with the player, or only listen.</p>
+</div><div>
+<p>The player gives six rising notes on the out-breath, then four beats of rest for the in-breath. In a silent beat the air keeps flowing out. <b>Never hold the breath.</b> If the out-breath feels long, choose a shorter beat or breathe whenever you like.</p>
+<p>The <b>timing check</b> plays three full rounds. After that it plays only <i>sa</i>. Tap the button, or press the space bar, when <i>dha</i> would have come. Your headphones add a fixed delay, so watch whether the spread gets smaller, not the average.</p>
+<div id="rec" hidden><p><b>What was in the empty places, most of the time?</b></p><div class="row"><button data-r="Filled">Filled</button><button data-r="Open">Open</button><button data-r="Lost">Lost</button></div></div>
+<p class="note" id="log"></p></div></div>
+</div></section>
+
+<section class="band wash"><div class="in">
+<h2>How to do it</h2>
+<div class="two"><div><ol>
+<li><b>Settle.</b> Sit upright, on a chair if you like. Let six ordinary breaths pass.</li>
+<li><b>Establish.</b> On each out-breath sound <i>sa re ga ma pa dha</i>, one beat each. Speak them if you do not sing. Twelve rounds.</li>
+<li><b>Leave out.</b> Drop <i>ma</i>. Its beat stays, silent, and <i>pa</i> comes exactly when it would have come. Six rounds.</li>
+<li><b>Attend.</b> Place attention on the silent beat, as you would on a flame. Do not say the note inwardly on purpose. Do not push it away if it says itself.</li>
+<li><b>Go on.</b> Drop <i>re</i>, then <i>pa</i>, <i>ga</i>, <i>dha</i> and <i>sa</i>, with six rounds at each stage.</li>
+</ol></div><div><ol start="6">
+<li><b>Sit.</b> When all six are silent, stay six rounds. Then let the count go too, and sit for three minutes.</li>
+<li><b>Bring back.</b> Return the notes in the reverse order, three rounds each, until the pattern is whole. Sound six full rounds.</li>
+<li><b>Record.</b> Write one word: filled, open or lost.</li>
+</ol>
+<p>With one-second beats the whole path takes 14½ minutes. Beginners stop at the first or second stage and return from there.</p>
+<p><b>Why this order?</b> The first four gaps lie inside the pattern, with a sound on each side. If you drift, the next note tells you at once. The last bounded gap, between <i>sa</i> and <i>dha</i>, is four beats wide.</p>
+<p><b>Why these notes?</b> They belong to no one faith, and each has its own pitch, so the mind expects that exact sound. A mantra may be used instead if your tradition allows it to be broken. Many do not, so ask your teacher first.</p></div></div>
+<h3>The three answers</h3>
+<div class="three"><p><b>Filled (pūrita)</b>The mind sounded the note by itself. This is normal, and you saw it happen.</p><p><b>Open (śūnya)</b>You knew the place exactly, and nothing was in it.</p><p><b>Lost (naṣṭa)</b>You missed the place, or came in early or late. Go back one stage.</p></div>
+<p>None of the three is a score. My guess is that practice moves people from lost to filled to open. That is a guess for the study below to test.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>The same rule works in touch and movement</h2>
+<div class="two"><div><h3>Sparśa-lopa: touch</h3>
+<p>Touch six places in turn with the right fingertips, three seconds for each: brow, throat, heart, navel, right thigh, left thigh. After each touch the hand returns to the lap. After six rounds, leave out the navel. The hand stays in the lap for its three seconds, and attention goes to the navel, where the touch was due. Continue in the same order as the notes: 4, 2, 5, 3, 6, 1.</p></div>
+<div><h3>Gati-lopa: movement</h3>
+<p>Stand and move the arms through six positions, one breath each: palms joined at the chest; arms up; arms wide; arms forward; arms crossed on the shoulders; arms down. Then leave out position 4. Stay still in position 3 for one more breath, attend to the movement that is not happening, and go straight to position 5. Keep the arms below shoulder height if a shoulder hurts, and sit if you are unsteady.</p></div></div>
+<h3>Once a day, in ordinary life</h3>
+<p>Choose one small habit, such as reaching for the phone on waking. Leave it out once, keep its place for ten seconds, and look at what appears there. This part is close to “urge surfing” in modern psychology, so I do not call it new.</p>
+</div></section>
+
+<section class="band red"><div class="in">
+<h2>The old texts name the idea, but give no such exercise</h2>
+<div class="two"><div>
+<p class="sa" lang="sa">सालम्बनो ह्यभ्यासस्तत्साधनाय न कल्पत इति विरामप्रत्ययो निर्वस्तुक आलम्बनीक्रियते ।</p>
+<p>“Practice that has a support cannot bring this about. So the cognition of stopping, which has no object, is made the support.”<br>Vyāsa on Yoga Sūtra 1.18</p>
+<p>Vyāsa is speaking of the highest samādhi, reached through complete dispassion. Lopa Dhyāna is not that. It takes his instruction, <i>make the stopping itself the support</i>, and offers a beginner a small place to try it.</p></div><div>
+<p class="sa" lang="sa">प्रसक्तस्य अदर्शनं लोपसञ्ज्ञं भवति ।</p>
+<p>“The non-appearance of what was due is called <i>lopa</i>.”<br>Kāśikā on Pāṇini 1.1.60</p>
+<p>So <i>lopa</i> is not mere absence. It is the absence of something expected. Pāṇini adds at 1.1.62 that when an affix is elided, its effect remains. The Kāśikā lists <i>anupalabdhi</i>, non-perception, among the synonyms. The Bhāṭṭa Mīmāṃsā and Advaita schools count that as a way of knowing: I know there is no pot here, because I would see it.</p></div></div>
+<p>Grammar’s <i>lopa</i> and yoga’s <i>virāma-pratyaya</i> come from different sciences. Joining them is my step, not a traditional teaching. The translations are mine and need a Sanskrit scholar’s reading.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Laboratories study the missing sound too</h2>
+<div class="two"><div>
+<ul><li>When an expected sound does not come, the brain responds to its absence. A 2025 review treats these “omission responses” as a direct sign of prediction. <a href="https://doi.org/10.1126/sciadv.abq8657">Single neurons</a> have been recorded doing this in animals.</li>
+<li>Electrodes on the human temporal lobe picked up responses to <b>missing syllables</b> in a predictable series (<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10350817/">Cho 2023</a>).</li>
+<li>Pupils widen at a missing sound, and at a <b>missing touch</b> (<a href="https://doi.org/10.3389/fpsyt.2023.1143931">Dercksen 2023</a>).</li>
+<li>An earlier scanning study found the auditory cortex active during unprompted musical imagery (<a href="https://doi.org/10.1038/434158a">Kraemer 2005</a>).</li></ul></div><div>
+<ul><li>Silently repeating one word quietened wide areas of the cortex in 23 people who did not meditate (<a href="https://doi.org/10.1002/brb3.346">Berkovich-Ohana 2015</a>).</li>
+<li>A <a href="https://consensus.app/papers/details/w:4ed4637b-6f61-4c76-8aef-786bdb63ba2b/?utm_source=claude_desktop">2021 theory paper</a> suggests that some meditations work by loosening habits of prediction. It is a theory, not a finding.</li></ul>
+<p><b>The weak point.</b> The laboratory gaps are mostly unexpected. In Lopa Dhyāna you know the gap is coming, and <a href="https://consensus.app/papers/details/w:396c33a6-204f-43a8-b8fe-15252ea08ff6/?utm_source=claude_desktop">one study</a> used regular, expected silences as the quiet comparison. So the brain response may be small or absent here. The unannounced mode is in the player for this reason. Studies of meditation and the related “mismatch” signal also disagree with each other, and a larger repeat study found no effect.</p></div></div>
+<p>None of these studies tested this practice. They show that a missing beat is a real event for the mind, not that attending to it does any good.</p>
+</div></section>
+
+<section class="band wash"><div class="in">
+<h2>What is old, and what appears to be new</h2>
+<table class="stack"><thead><tr><th>Older practice</th><th>What it shares</th><th>Where it differs</th></tr></thead><tbody id="rel"></tbody></table>
+<h3>The claim, stated narrowly</h3>
+<p>Dropping syllables is not new. Attending to silence is not new. What I did not find anywhere is one practice that has all five of these:</p>
+<ol><li>The gap is <b>inside</b> a living pattern, not at its end.</li><li>The missing element <b>keeps its exact time</b>.</li><li>The <b>empty place itself</b> is the object, neither filled nor pushed away.</li><li>One rule runs through <b>sound, touch and movement</b>.</li><li>The parts <b>return in reverse order</b>, and the next beat shows whether you kept the place.</li></ol>
+<p><b>How far I looked.</b> On 30 December 2026 I ran 21 web searches, mostly in English, and several searches of the research literature. I also searched the author’s own yoga, Upaniṣad and philosophy books by keyword, and checked key passages on Sanskrit Wikisource. I did not read every Veda, Upaniṣad and Tantra. Oral lineages, untranslated manuscripts and patents were not searched. Nobody can prove that a practice exists nowhere, so say “to our knowledge” in print.</p>
+<h3>Ideas I dropped</h3>
+<p>Recalling a sitting backwards, from its last moment to its first: Rudolf Steiner’s evening review already does this with the day. Doing half of a posture sequence in imagination: mental rehearsal of movement is a large existing field. Counting the breath by the heartbeat: from general knowledge, this is already taught.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Eight weeks, most days</h2>
+<table class="stack"><thead><tr><th>Week</th><th>Practice</th><th>Minutes</th></tr></thead><tbody id="wk"></tbody></table>
+<p class="note">These amounts are my judgement. No trial supports them. Repeat a week whenever “lost” is the usual answer.</p>
+<h3>Who should take care</h3>
+<ul><li>Meditation can have unwanted effects. Across 83 studies about 8 in 100 people had one, most often anxiety or low mood (<a href="https://doi.org/10.1111/acps.13225">Farias 2020</a>).</li>
+<li>Do not begin this alone if you hear voices, have had psychosis or mania, or have episodes of feeling unreal. A practice about what the mind supplies in silence could be a poor choice.</li>
+<li>In fresh grief, a practice about something missing may hurt. Wait, or use only the full pattern.</li>
+<li>Stop if you feel dizzy, frightened or far away. Open your eyes, name five things you see, and breathe normally. Do not use the player while driving.</li></ul>
+</div></section>
+
+<section class="band red"><div class="in">
+<h2>How to find out whether it is worth anything</h2>
+<p>A first study could be small: 36 adults, 12 in each group, eight weeks. That is enough to see whether people can do it and keep doing it, not enough to prove a benefit. It needs approval from an ethics committee and a trial registration before the first person joins.</p>
+<div class="three"><p><b>Group A</b>Lopa Dhyāna, as written here.</p><p><b>Group B</b>The same sounds and the same gaps, but attention stays on the notes that remain.</p><p><b>Group C</b>The full pattern with no gaps, for the same minutes and breath rate.</p></div>
+<div class="two"><div><h3>Measure</h3><ul><li>How many finish, and how many days they practise</li><li>Spread in the timing check</li><li>Filled, open or lost after each sitting</li><li>Mind-wandering, with random prompts</li><li>Brain response to missing notes, announced and unannounced</li><li>Every unwanted effect</li></ul></div>
+<div><h3>What would prove me wrong</h3><ul><li>If A does no better than B, attending to the gap adds nothing.</li><li>If A does no better than C, ordinary repetition is enough, and simpler.</li><li>If people stay “lost” after eight weeks, the method is too hard.</li><li>If A has more unwanted effects than C, stop.</li></ul></div></div>
+<p><b>Before that:</b> a two-week trial by the author and a few colleagues, to find where the instructions fail. <a href="Lopa-Dhyana-trial-kit.pdf">Printable trial kit (PDF, 4 pages)</a>.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Sources</h2>
+<div class="two"><div><h3>Sanskrit texts</h3><p>Vyāsa’s Yogabhāṣya on 1.18; Aṣṭādhyāyī 1.1.60 and 1.1.62; Kāśikāvṛtti on 1.1.60; Vijñānabhairava 40 and 42. All read on <a href="https://sa.wikisource.org">Sanskrit Wikisource</a>. Compare them with a printed edition before publishing.</p>
+<h3>Related practices</h3><ul id="s1"></ul></div>
+<div><h3>Research</h3><p class="note">Details from PubMed and Consensus. I read abstracts, not full papers.</p><ul id="s2"></ul></div></div>
+</div></section>
+
+<script>{
+const $=i=>document.getElementById(i),N=['sa','re','ga','ma','pa','dha'],ORD=[3,1,4,2,5,0];
+const F=[220,247.5,275,293.33,330,366.67];
+const gone=k=>new Set(ORD.slice(0,k));
+$('grid').innerHTML=[0,1,2,3,4,5,6].map(k=>`<div data-k="${k}">${N.map((n,i)=>`<span class="${gone(k).has(i)?'o':''}">${n}</span>`).join('')}</div>`).join('');
+$('rel').innerHTML=[
+['Vijñānabhairava 40 and 42','Attention to the void at the start and end of a sound; the letters of a mantra sounded in order until they end in void','The void comes at the edge of the sound. No beat inside the pattern is left out and kept'],
+['Sufi reduction of the Name','Allah, lillāh, lahū, hū: letters fall away step by step','What remains is sounded as a Name. The lost letters leave no silent place'],
+['Gopuccha yati in Carnatic music','Each line drops a syllable, like a cow’s tail','The line becomes shorter. The missing time is not kept'],
+['Kodály inner hearing','Children leave out a note of a song and keep the beat. The closest in method','They are told to hear the note inwardly. The aim is musicianship'],
+['Gap-click metronomes','The click stops and returns, showing any drift','It trains the pulse. The gap is not contemplated'],
+['Cūḷasuññata Sutta','Perceptions are set aside in steps; one knows what is absent and what remains','It works on whole perceptions, not on a timed pattern'],
+['“Just Note Gone” (Shinzen Young)','Attention to the moment something vanishes','It notes whatever ends by itself. Nothing is expected and withheld'],
+['Whispered and mental japa','Sound withdraws in stages','The whole mantra continues inwardly']
+].map(r=>`<tr><td>${r[0]}</td><td data-l="Shares">${r[1]}</td><td data-l="Differs">${r[2]}</td></tr>`).join('');
+$('wk').innerHTML=[['1','Full pattern only','5'],['2','1 beat missing','4'],['3','2 beats missing','5½'],['4','3 beats missing','7'],['5','4 beats missing; learn the touch form','8½, plus 5 for touch'],['6','5 beats missing; learn the movement form','10, plus 5 for movement'],['7','The whole path: all silent, then sitting','14½'],['8','The whole path, or the form that suits you best','14½']]
+.map(r=>`<tr><td><span>Week ${r[0]}</span></td><td data-l="Practice">${r[1]}</td><td data-l="Minutes">${r[2]}</td></tr>`).join('');
+const li=a=>a.map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('');
+$('s1').innerHTML=li([['Vijñānabhairava 40–41, commentary (Hareesh)','https://hareesh.org/blog/2024/12/7/vijaana-bhairava-tantra-verses-40-amp-41'],['Article describing the letters of Allah falling away (DergiPark, Turkish)','https://dergipark.org.tr/en/download/article-file/3255746'],['Gopuccha yati in Tyāgarāja Yoga Vaibhavam','https://lyrical-thyagaraja.blogspot.com/2009/11/tyagararaja-yoga-vaibhavam.html'],['Kodály inner hearing exercises','https://kodaly.org.au/wp-content/uploads/2015/12/practice_drm.pdf'],['Gap Click by Benny Greb','https://apps.apple.com/app/id1443682940'],['Cūḷasuññata Sutta (MN 121)','https://accesstoinsight.org/tipitaka/mn/mn.121.than.html'],['Shinzen Young, The Power of Gone','https://www.shinzen.org/wp-content/uploads/2016/12/art_PowerofGone.pdf'],['Steiner’s backward review','https://daviswaldorf.org/wp-content/uploads/2025/11/The-Backwards-Review-or-Ruchschau.pdf']]);
+const C='https://consensus.app/papers/details/w:',U='/?utm_source=claude_desktop';
+$('s2').innerHTML=li([['Lao-Rodríguez 2025, omission responses, review',C+'9d3c72fd-d2d2-41fd-8c5f-96eee92adf05'+U],['Lao-Rodríguez 2023, single neurons and omitted tones',C+'f730a403-6317-4be2-9085-1e7256751316'+U],['Cho 2023, omitted syllables in the human temporal lobe',C+'fcdada22-d183-4194-a262-ed23e40ac820'+U],['Prete 2022, unexpected and expected silences',C+'396c33a6-204f-43a8-b8fe-15252ea08ff6'+U],['Dercksen 2023, missing sound and touch','https://doi.org/10.3389/fpsyt.2023.1143931'],['Kraemer 2005, musical imagery','https://doi.org/10.1038/434158a'],['Berkovich-Ohana 2015, the “mantra” effect','https://doi.org/10.1002/brb3.346'],['Laukkonen 2021, meditation and the predictive mind',C+'4ed4637b-6f61-4c76-8aef-786bdb63ba2b'+U],['Fucci 2022, no effect on the mismatch signal',C+'09da4c1a-6828-49d1-88a7-13609671df5f'+U],['Farias 2020, unwanted effects of meditation','https://doi.org/10.1111/acps.13225']]);
+
+// player: a list of steps, each one round; sounds are scheduled a little ahead of time
+let ctx,out,timer,raf,rounds=[],ri=0,next=0,B=1,marks=[],mode='',due=[],hits=[];
+const say=t=>{if($('say').textContent!==t)$('say').textContent=t};
+function plan(far,sur){
+ const p=[],add=(k,n)=>{for(let i=0;i<n;i++)p.push({k})};
+ if(sur){for(let i=0;i<4;i++)p.push({k:0,t:'Listen to the full pattern.'});for(let i=0;i<30;i++)p.push(Math.random()<.3?{k:0,miss:1+Math.floor(Math.random()*4),t:'Listen. A beat may go missing.'}:{k:0,t:'Listen. A beat may go missing.'});return p}
+ add(0,far?12:30);for(let k=1;k<=far;k++)add(k,6);
+ if(far===6)p.push({sit:180});
+ for(let k=Math.min(far-1,5);k>=1;k--)add(k,3);
+ if(far)add(0,6);return p}
+const label=r=>r.t||(r.sit?'Let the count go. Sit quietly for three minutes.':r.k===0?'Full pattern. Every beat sounds.':r.k===6?'All six are silent. Keep the places.':'Silent: '+ORD.slice(0,r.k).map(i=>N[i]).join(', ')+'. Rest attention there.');
+function tone(f,t){const o=ctx.createOscillator(),g=ctx.createGain(),d=Math.min(.75,B*.8);o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.28,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.05)}
+function feed(){while(ri<rounds.length&&next<ctx.currentTime+2.5){const r=rounds[ri++];
+ if(r.sit){marks.push({t:next,r,i:-1});next+=r.sit;continue}
+ const g=gone(r.k);for(let i=0;i<6;i++){const t=next+i*B,quiet=g.has(i)||r.miss===i;if(!quiet)tone(F[i],t);marks.push({t,r,i,quiet})}
+ marks.push({t:next+6*B,r,i:-1});if(r.test)due.push(next+5*B);next+=10*B}
+ if(ri>=rounds.length&&ctx.currentTime>next)done()}
+function show(){let m;while(marks.length&&marks[0].t<=ctx.currentTime)m=marks.shift();
+ if(m){say(label(m.r));document.querySelectorAll('#grid .now').forEach(e=>e.classList.remove('now'));
+ document.querySelectorAll('#grid div').forEach(d=>d.classList.toggle('off',m.r.sit||+d.dataset.k!==m.r.k));
+ if(m.i>=0&&!m.r.test&&!m.r.t)document.querySelector(`#grid div[data-k="${m.r.k}"]`).children[m.i].classList.add('now')}
+ raf=requestAnimationFrame(show)}
+function stop(){clearInterval(timer);cancelAnimationFrame(raf);if(ctx)ctx.close();ctx=null;mode='';$('go').textContent='Start practice';$('chk').textContent='Timing check';$('tap').hidden=true;document.querySelectorAll('#grid .now').forEach(e=>e.classList.remove('now'));document.querySelectorAll('#grid .off').forEach(e=>e.classList.remove('off'))}
+function done(){const m=mode;stop();
+ if(m==='check'){if(hits.length<3)return say('Too few taps to judge. Try again.');
+  const a=hits.reduce((x,y)=>x+y,0)/hits.length,s=Math.sqrt(hits.reduce((x,y)=>x+(y-a)**2,0)/(hits.length-1));
+  say(`${hits.length} of 8 rounds tapped. Average ${Math.abs(Math.round(a*1000))} ms ${a<0?'early':'late'}. Spread ${Math.round(s*1000)} ms.`);save('Timing spread '+Math.round(s*1000)+' ms')}
+ else{say('Finished. Sit for a moment, then record one word.');$('rec').hidden=false}}
+function start(m,r){stop();ctx=new (window.AudioContext||window.webkitAudioContext)();out=ctx.createGain();out.connect(ctx.destination);ctx.resume().catch(()=>{});
+ mode=m;rounds=r;ri=0;marks=[];due=[];hits=[];B=+$('beat').value;next=ctx.currentTime+.6;$('rec').hidden=true;
+ feed();timer=setInterval(()=>ctx&&feed(),200);show()}
+$('go').onclick=()=>{if(mode==='play'){stop();$('rec').hidden=false;return say('Stopped. You can still record this sitting.')}
+ const r=plan(+$('far').value,$('sur').checked);start('play',r);$('go').textContent='Stop'};
+$('chk').onclick=()=>{if(mode==='check'){stop();return say('Timing check stopped.')}
+ start('check',[...Array(3).fill({k:0,t:'Listen and learn the pace.'}),...Array(8).fill({k:5,test:1,t:'Only sa will sound. Tap when dha is due.'})]);$('chk').textContent='Stop check';$('tap').hidden=false};
+function hit(){if(mode!=='check')return;const now=ctx.currentTime-(ctx.outputLatency||0),i=due.findIndex(d=>Math.abs(now-d)<2.5*B);if(i>=0){hits.push(now-due[i]);due.splice(0,i+1)}}
+$('tap').onpointerdown=hit;
+addEventListener('keydown',e=>{if(e.code==='Space'&&mode==='check'){e.preventDefault();if(!e.repeat)hit()}});
+const KEY='lopa-log';let log=[];try{log=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
+function draw(){$('log').textContent=log.length?'Your last entries, kept only in this browser: '+log.slice(-7).map(x=>x.d+' '+x.r).join('; ')+'.':'Your answers are kept only in this browser.'}
+function save(r){log.push({d:new Date().toLocaleDateString(undefined,{day:'numeric',month:'short'}),r});try{localStorage.setItem(KEY,JSON.stringify(log))}catch{}draw()}
+$('rec').onclick=e=>{const r=e.target.dataset.r;if(r){save(r);$('rec').hidden=true;say('Recorded: '+r.toLowerCase()+'.')}};
+draw();
+}</script></body></html>
